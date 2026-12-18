@@ -1,49 +1,50 @@
 import React, { useState } from 'react';
 import { TrendingUp, Shield, DollarSign } from 'lucide-react';
+import { COMPANY_CONFIG } from '../companyConfig';
 
 interface AnalyticsChartsProps {
   queryTopic?: string;
 }
 
 export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ queryTopic }) => {
-  // Simulator state for Aerospace ACV & Margin Simulator
-  const [newSpaceCustomers, setNewSpaceCustomers] = useState<number>(18);
+  // Simulator state for Enterprise FinOps & Margin Simulator
+  const [newSpaceCustomers, setNewSpaceCustomers] = useState<number>(COMPANY_CONFIG.simulator.slider1Default);
   const [defensePrimes, setDefensePrimes] = useState<number>(4);
   const [avgAcvK, setAvgAcvK] = useState<number>(120); // $50k to $300k
-  const [engHeadcount, setEngHeadcount] = useState<number>(8); // 1 to 25
+  const [engHeadcount, setEngHeadcount] = useState<number>(COMPANY_CONFIG.simulator.slider2Default); // 1 to 25
 
-  // Calculations for Aerospace Simulator
+  // Calculations for Enterprise Simulator
   const totalCustomers = newSpaceCustomers + defensePrimes;
   const projectedARR_M = (totalCustomers * avgAcvK) / 1000;
-  const grossMarginPct = Math.min(92, Math.max(70, 94 - engHeadcount * 0.8));
+  const grossMarginPct = Math.min(92, Math.max(70, 94 - engHeadcount * 0.4));
   const estimatedValuation_M = projectedARR_M * 18.5;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', width: '100%', marginTop: '1.5rem' }}>
       <div style={{ textAlign: 'center', marginBottom: '-0.5rem' }}>
         <h2 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-          <TrendingUp size={22} color="#22d3ee" /> Lever Enterprise ARR, Competitive Matrix & ACV Simulator
+          <TrendingUp size={22} color="#22d3ee" /> {COMPANY_CONFIG.brandName} Enterprise ARR, Competitive Matrix & FinOps Simulator
         </h2>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-          Deterministic growth trajectories, market benchmarking against Legacy MBSE & Spreadsheets, and interactive aerospace ACV economics.
+          Deterministic growth trajectories, market benchmarking against legacy API gateways, and interactive enterprise cost economics.
           {queryTopic ? <span style={{ display: 'block', marginTop: '0.3rem', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#22d3ee' }}>Active Intent Focus: "{queryTopic}"</span> : null}
         </p>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '1.5rem' }}>
         
-        {/* Chart 1: Lever ARR Growth Trajectory ($0.4M in 2026 → $25.6M–$88M by 2031) */}
+        {/* Chart 1: ARR Growth Trajectory */}
         <div className="glass-panel" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderRadius: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#fff', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <TrendingUp size={16} color="#c084fc" /> Lever ARR Growth Trajectory ($0.4M → $88M)
+              <TrendingUp size={16} color="#c084fc" /> {COMPANY_CONFIG.brandName} ARR Growth ($0.4M → $88M)
             </h3>
             <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', background: 'rgba(192, 132, 252, 0.1)', color: '#c084fc', padding: '0.2rem 0.5rem', borderRadius: '6px' }}>
               68.4% CAGR
             </span>
           </div>
           <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
-            Projected ARR scaling from $0.4M in 2026 to $25.6M baseline ($88M stretch) by 2031 across NewSpace satellite builders and defense primes.
+            Projected ARR scaling across enterprise platform teams, AI builders, and high-throughput agentic workloads.
           </p>
           
           <div style={{ height: '200px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '10px', padding: '1rem 0 0 0', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
@@ -72,31 +73,31 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ queryTopic }) 
             ))}
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#c084fc' }}>
-            <span>● Lever Projected ARR ($M)</span>
+            <span>● Projected ARR ($M)</span>
           </div>
         </div>
 
-        {/* Chart 2: Lever vs. Legacy MBSE & Spreadsheets & Traditional CAD Workflows */}
+        {/* Chart 2: Competitive Matrix */}
         <div className="glass-panel" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderRadius: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#fff', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Shield size={16} color="#22d3ee" /> Competitive Funding & Deterministic Depth
+              <Shield size={16} color="#22d3ee" /> Competitive Funding & Gateway Depth
             </h3>
             <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', background: 'rgba(34, 211, 238, 0.1)', color: '#22d3ee', padding: '0.2rem 0.5rem', borderRadius: '6px' }}>
               Market Matrix
             </span>
           </div>
           <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
-            Comparing total capital raised and deterministic physics constraint kernel depth across aerospace engineering software peers.
+            Comparing total capital raised and deterministic control plane depth across enterprise AI gateway and proxy peers.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginTop: '0.5rem' }}>
             {[
-              { name: 'Boeing $161M', funding: 161.0, color: '#f43f5e' },
-              { name: 'Istari Digital $81M', funding: 81.0, color: '#34d399' },
-              { name: 'Flow Engineering $62.7M', funding: 62.7, color: '#22d3ee' },
-              { name: 'Valispace/Altium $15.6M', funding: 15.6, color: '#c084fc' },
-              { name: 'Violet Labs $14M', funding: 14.0, color: '#fbbf24' },
+              { name: 'Kong AI Gateway $50M', funding: 50.0, color: '#f43f5e' },
+              { name: 'Portkey $15M', funding: 15.0, color: '#34d399' },
+              { name: 'LiteLLM Enterprise $12M', funding: 12.0, color: '#22d3ee' },
+              { name: 'Langfuse $4M', funding: 4.0, color: '#c084fc' },
+              { name: `${COMPANY_CONFIG.brandName} $25M`, funding: 25.0, color: '#fbbf24' },
             ].map((item, i) => (
               <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem' }}>
@@ -106,32 +107,32 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ queryTopic }) 
                   </span>
                 </div>
                 <div style={{ width: '100%', height: '10px', background: 'rgba(255,255,255,0.06)', borderRadius: '5px', overflow: 'hidden' }}>
-                  <div style={{ width: `${Math.min(100, (item.funding / 175) * 100)}%`, height: '100%', background: item.color, borderRadius: '5px' }} />
+                  <div style={{ width: `${Math.min(100, (item.funding / 60) * 100)}%`, height: '100%', background: item.color, borderRadius: '5px' }} />
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Chart 3: Interactive Aerospace ACV & Margin Simulator */}
+        {/* Chart 3: Interactive ACV & Margin Simulator */}
         <div className="glass-panel" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderRadius: '16px', gridColumn: 'span 1' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#fff', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <DollarSign size={16} color="#fbbf24" /> Interactive Aerospace ACV & Margin Simulator
+              <DollarSign size={16} color="#fbbf24" /> Interactive Enterprise FinOps Simulator
             </h3>
             <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', background: 'rgba(251, 191, 36, 0.1)', color: '#fbbf24', padding: '0.2rem 0.5rem', borderRadius: '6px' }}>
               Live Revenue Model
             </span>
           </div>
           <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
-            Simulate annual contract value (ACV) and gross margins across NewSpace customers and defense primes.
+            Simulate annual contract value (ACV) and gross margins across enterprise teams and high-throughput AI agents.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', background: 'rgba(10,11,16,0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.06)' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem' }}>
-                <span style={{ color: 'var(--text-secondary)' }}>NewSpace Customers</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: '#22d3ee' }}>{newSpaceCustomers} customers</span>
+                <span style={{ color: 'var(--text-secondary)' }}>Enterprise Teams</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: '#22d3ee' }}>{newSpaceCustomers} teams</span>
               </div>
               <input
                 type="range"
@@ -146,8 +147,8 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ queryTopic }) 
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem' }}>
-                <span style={{ color: 'var(--text-secondary)' }}>Defense Primes</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: '#c084fc' }}>{defensePrimes} primes</span>
+                <span style={{ color: 'var(--text-secondary)' }}>Autonomous Agents</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: '#c084fc' }}>{defensePrimes} clusters</span>
               </div>
               <input
                 type="range"
@@ -178,7 +179,7 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ queryTopic }) 
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem' }}>
-                <span style={{ color: 'var(--text-secondary)' }}>Engineering Headcount</span>
+                <span style={{ color: 'var(--text-secondary)' }}>Platform Engineering FTEs</span>
                 <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: '#fbbf24' }}>{engHeadcount} FTEs</span>
               </div>
               <input
